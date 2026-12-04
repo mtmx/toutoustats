@@ -1,0 +1,130 @@
+/* titres : "Arial Black", moitié de la taille du titre principal pour les titres de panneaux */
+:root {
+  --title-size: 34px;
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1f2933; --muted: #6b7785;
+  --line: #e2e0d8; --accent: #b4532a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); height: 100vh; display: flex; flex-direction: column; }
+header { display: grid; grid-template-columns: 300px 1fr 432px; align-items: center; gap: 16px; padding: 12px 20px 12px 14px; border-bottom: 1px solid var(--line); background: var(--panel); height: 152px; flex: none; }
+#title { display: flex; flex-direction: column; gap: 2px; }
+#breed-title { text-align: center; font-size: 28px; font-weight: 700; letter-spacing: -.01em; min-width: 0; overflow-wrap: anywhere; }
+#breed-title.multi { font-size: 20px; }
+#breed-title.placeholder { font-size: 16px; font-weight: 400; color: var(--muted); }
+header h1 { margin: 0; font-size: var(--title-size); line-height: 1.05; font-family: "Avenir Black", Avenir, "Avenir Next", "Nunito Sans", system-ui, sans-serif; font-weight: 900; letter-spacing: .01em; }
+#status { color: var(--muted); font-size: 13px; }
+main { flex: 1; display: grid; grid-template-columns: 300px minmax(0, 1fr) 432px; min-height: 0; }
+aside { width: 300px; border-right: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; padding: 14px; gap: 10px; min-height: 0; }
+.search { position: relative; }
+.search input { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; }
+.search input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+#suggest { position: absolute; left: 0; right: 0; top: 100%; margin: 4px 0 0; padding: 4px 0; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.12); z-index: 10; display: none; max-height: 260px; overflow-y: auto; }
+#suggest li { padding: 5px 11px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+#suggest li.active, #suggest li:hover { background: #f3e6df; }
+.opts { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.opts label { display: flex; align-items: center; gap: 6px; }
+.opts select { margin-left: auto; }
+#chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px; color: #fff; font-size: 13px; }
+.chip button { border: 0; background: transparent; color: #fff; cursor: pointer; font-size: 14px; padding: 0; line-height: 1; }
+#list { flex: 1; overflow-y: auto; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); min-height: 0; }
+#list li { padding: 4px; cursor: pointer; border-bottom: 1px solid #f0eee8; display: flex; align-items: center; gap: 8px; }
+#list li:hover { background: #f3e6df; }
+#list li.sel { font-weight: 600; color: var(--accent); }
+#count { font-size: 12px; color: var(--muted); }
+#content { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+#chart-wrap { flex: 1; position: relative; min-width: 0; min-height: 240px; }
+#chart { position: absolute; inset: 0; }
+#empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); text-align: center; padding: 20px; }
+#tip { position: absolute; pointer-events: none; background: rgba(31,41,51,.92); color: #fff; padding: 7px 10px; border-radius: 6px; font-size: 13px; display: none; white-space: nowrap; }
+.axis text { fill: var(--muted); font-size: 12px; }
+.axis path, .axis line { stroke: var(--line); }
+.grid line { stroke: #ece9e1; }
+.grid path { display: none; }
+
+
+/* conteneur de l'image, en haut à droite (même bandeau que le titre) */
+#breed-col { justify-self: end; width: 100%; max-width: 432px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+#breed-card { height: 108px; max-width: 100%; display: flex; gap: 6px; justify-content: flex-end; background: #ffffff }
+#breed-card.empty { width: 216px; border-radius: 8px; background: #ffffff; }
+.pic { position: relative; width: 140px; height: 108px; flex: none; border-radius: 8px; background: #ffffff; overflow: hidden; }
+#breed-card[data-n="1"] .pic { width: 216px; }
+#breed-card[data-n="2"] .pic { width: 162px; }
+.pic img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); max-width: none; object-fit: contain; }
+
+/* mini-vignettes de la liste : pas plus hautes que le texte */
+.thumb { height: 1.3em; width: 1.8em; flex: none; object-fit: contain; border-radius: 3px; }
+.thumb.ph { display: inline-block; }
+.name { min-width: 0; }
+
+/* conteneur en bas à droite (carte de répartition) */
+#map-col { border-left: 1px solid var(--line); background: var(--bg); padding: 14px; display: flex; min-height: 0; }
+#map-card { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+#map-title { font-size: 12px; color: var(--muted); }
+#map-info { min-height: 44px; }
+#map-dep { font-weight: 700; font-size: 16px; min-height: 1.4em; }
+#map-val { font-size: 14px; color: var(--muted); min-height: 1.4em; }
+#map-svg-wrap { flex: 1; position: relative; min-height: 0; }
+#map { position: absolute; inset: 0; }
+#map-msg { position: absolute; left: 0; right: 0; top: 8px; text-align: center; font-size: 12px; color: var(--muted); pointer-events: none; }
+/* légende verticale, superposée en bas à gauche de la carte (valeurs fortes en haut) */
+#map-legend { position: absolute; left: 4px; bottom: 4px; display: flex; flex-direction: column; pointer-events: none; }
+.lg-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); line-height: 16px; }
+.lg-sw { width: 16px; height: 16px; border: 1px solid #b8bccb; }
+/* crédits discrets sous chaque composant */
+.credit { font-size: 11px; color: #a3abb4; line-height: 1.3; }
+.credit a { color: inherit; text-decoration: underline dotted; }
+.credit a:hover { color: var(--muted); }
+#content > .credit { padding: 4px 20px 10px 62px; flex: none; }
+#map-card .credit { text-align: right; }
+
+.panel-title { margin: 0; font-family: "Arial Black", Arial, sans-serif; font-weight: 900; font-size: calc(var(--title-size) / 2); line-height: 1.15; color: var(--ink); }
+#chart-title { padding: 12px 20px 0 62px; flex: none; }
+#map-card .panel-title { padding-top: 0; }
+
+/* réserve la hauteur de la ligne de crédit sous l'image, même quand elle est vide */
+#credit-hund { min-height: 1.3em; }
+
+#chart .overlay-touch, #chart rect { touch-action: pan-y; }
+
+/* ---------- Smartphone, tablette (y compris en paysage) et petite fenêtre : un seul flux vertical ----------
+   ordre : titre de l'appli, menu de choix de la race, race + image, graphique, carte */
+@media (max-width: 1100px), (pointer: coarse) and (max-width: 1400px) {
+  :root { --title-size: 30px; }
+  html, body { height: auto; }
+  body { display: flex; flex-direction: row; flex-wrap: wrap; align-content: flex-start; min-height: 100vh; overflow-x: hidden; }
+  header, main { display: contents; }               /* les blocs enfants deviennent des éléments du flux */
+  body > *, #title, aside, #breed-title, #breed-col, #content, #map-col { min-width: 0; }
+
+  #title { order: 1; width: 100%; padding: 14px 16px 8px; background: var(--panel); }
+  aside { order: 2; width: 100%; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 16px; flex: none; }
+  #list { flex: none; max-height: 220px; }
+  #breed-title { order: 3; width: 56%; padding: 14px 8px 14px 16px; background: var(--panel); text-align: left; font-size: 22px; display: flex; align-items: center; }
+  #breed-title.multi { font-size: 16px; }
+  #breed-col { order: 4; width: 44%; max-width: none; padding: 12px 16px 6px 0; background: var(--panel); align-items: flex-end; }
+  #breed-card { width: 100%; height: 84px; }
+  #breed-card.empty { width: 100%; }
+  .pic { height: 84px; width: 31%; }
+  #breed-card[data-n="1"] .pic { width: 100%; }
+  #breed-card[data-n="2"] .pic { width: 48%; }
+  #content { order: 5; width: 100%; flex: none; border-top: 1px solid var(--line); }
+  #chart-title { padding: 12px 16px 0; }
+  #chart-wrap { flex: none; height: 340px; min-height: 0; }
+  #content > .credit { padding: 4px 16px 10px; }
+  #map-col { order: 6; width: 100%; border-left: 0; border-top: 1px solid var(--line); padding: 12px 16px 16px; }
+  #map-svg-wrap { flex: none; height: 440px; }
+  #tip { font-size: 12px; }
+}
+
+/* tablettes : mêmes blocs les uns sous les autres, mais plus grands */
+@media (max-width: 1100px) and (min-width: 600px), (pointer: coarse) and (min-width: 600px) and (max-width: 1400px) {
+  #list { max-height: 280px; }
+  #breed-title { font-size: 28px; }
+  #breed-title.multi { font-size: 20px; }
+  #breed-card, .pic { height: 108px; }
+  #breed-card { width: 100%; max-width: 432px; }
+  #breed-card[data-n="1"] .pic { width: 216px; }
+  #breed-card[data-n="2"] .pic { width: 48%; }
+  #chart-wrap { height: 460px; }
+  #map-svg-wrap { height: 560px; }
+}

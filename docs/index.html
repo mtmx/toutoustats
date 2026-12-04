@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOUTOUSTATS</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div id="title">
+    <h1>TOUTOUSTATS</h1>
+    <span id="status"></span>
+    <div class="credit"><a href="https://github.com/mtmx/toutoustats" target="_blank" rel="noopener">mtmx.github.io</a></div>
+  </div>
+  <div id="breed-title"></div>
+  <div id="breed-col">
+    <div id="breed-card" class="empty"></div>
+    <div class="credit" id="credit-hund"></div>
+  </div>
+</header>
+
+<main id="app" style="display:none">
+  <aside>
+    <div class="search">
+      <input id="q" type="text" placeholder="Rechercher une race…" autocomplete="off">
+      <ul id="suggest"></ul>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="compare"> Comparer plusieurs races (3 max)</label>
+    </div>
+    <div id="chips"></div>
+    <div id="count"></div>
+    <ul id="list"></ul>
+  </aside>
+  <section id="content">
+    <h2 class="panel-title" id="chart-title">Evolution des inscriptions de chiens de race depuis 1970</h2>
+    <div id="chart-wrap">
+      <svg id="chart"></svg>
+      <div id="empty">Choisissez une race dans la liste ou tapez son nom.</div>
+      <div id="tip"></div>
+    </div>
+    <div class="credit" id="credit-scc"></div>
+  </section>
+  <section id="map-col">
+    <div id="map-card">
+      <h2 class="panel-title">Localisation du parc de chiens assimilés à la race</h2>
+      <div id="map-title">Part des chiens vivants dans le département</div>
+      <div id="map-info"><div id="map-dep">&nbsp;</div><div id="map-val">&nbsp;</div></div>
+      <div id="map-svg-wrap"><svg id="map"></svg><div id="map-msg">Sélectionnez une race pour afficher sa répartition.</div><div id="map-legend"></div></div>
+      <div class="credit">Source : <a href="https://www.i-cad.fr/" target="_blank" rel="noopener">i-cad</a>, 2022</div>
+    </div>
+  </section>
+</main>
+
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
