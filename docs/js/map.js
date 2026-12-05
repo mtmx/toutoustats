@@ -107,7 +107,7 @@ Promise.all([
 ]).then(([g, csv]) => {
   geo = g;
   d3.csvParse(csv.replace(/^﻿/, "")).forEach(d => {
-    const name = (d.nom_s || "").trim(), v = parseFloat(d.pct_pop_tot);
+    const name = (d.nom_s || "").trim(), v = parseFloat(d.pct_pop_tot).toFixed(1);
     if (!name || !Number.isFinite(v)) return;
     if (!pctByBreed.has(name)) pctByBreed.set(name, new Map());
     pctByBreed.get(name).set(depKey(d.departement), v);
