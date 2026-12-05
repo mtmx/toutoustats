@@ -12,7 +12,7 @@ const MAP_FILL_MS = 700;
 // échelle de couleurs de dep_icad.html (valeurs = part de la population canine du département)
 const fillScale = d3.scaleLinear()
   .domain([0, 0.001, 0.01, 0.02, 0.06, 0.08, 0.1])
-  .range(["white", "#def5e5", "#8ad9b1", "#3fb7ad", "#348fa7", "#37659e", "#423c7b"])
+  .range(["#fdfdfd", "#def5e5", "#8ad9b1", "#3fb7ad", "#348fa7", "#37659e", "#423c7b"])
   .clamp(true);
 const NO_DATA = "#b3b3b3";
 

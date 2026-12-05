@@ -2,9 +2,9 @@ const CSV_URL = "data/refSCC_histo_LOF.csv";    // statistiques LOF (nom_s, anne
 const REF_URL = "data/refSCC_descrip.csv";      // descriptif des races (images, liens)
 const IMG_BASE = "";                            // les chemins du champ image_hund_loc (ex. "./img_hund/source/X.png")
                                                 // sont résolus par rapport à ce préfixe, lui-même relatif à index.html
-const DEFAULT_BREED = "Husky de siberie";        // race affichée au chargement
+const DEFAULT_BREED = "Border collie";        // race affichée au chargement
 const MAX_COMPARE = 3;                          // nombre maximum de races comparées
-const X_DOMAIN = [1970, 2025];                  // axe des abscisses fixe
+const X_DOMAIN = [1990, 2025];                  // axe des abscisses fixe
 
 const COLORS = d3.schemeSet2;
 const Y_MIN_MAX = 200;     // le maximum de l'axe Y n'est jamais inférieur à cette valeur
