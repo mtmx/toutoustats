@@ -24,7 +24,8 @@ let mapKey = null, mapMulti = false;   // mapMulti : plusieurs races sélectionn
 let mapPaths = null;
 let mapReady = false;
 
-const pctFmt = v => (v * 100).toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + " %";
+const pctFmt = v => { const p = v * 100;
+  return p.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: p < 1 ? 2 : 1 }) + " %"; };
 // "01" -> "1", "2a" -> "2A" : clé commune entre le CSV et le geojson
 const depKey = s => { s = String(s).trim().toUpperCase(); return /^\d+$/.test(s) ? String(+s) : s; };
 const featureKeys = f => [f.properties.INSEE_DEP, f.properties.departement]
@@ -107,7 +108,7 @@ Promise.all([
 ]).then(([g, csv]) => {
   geo = g;
   d3.csvParse(csv.replace(/^﻿/, "")).forEach(d => {
-    const name = (d.nom_s || "").trim(), v = parseFloat(d.pct_pop_tot).toFixed(1);
+    const name = (d.nom_s || "").trim(), v = parseFloat(d.pct_pop_tot);   // nombre (pas de toFixed : il renvoie une chaîne et arrondirait 0,025 à "0.0")
     if (!name || !Number.isFinite(v)) return;
     if (!pctByBreed.has(name)) pctByBreed.set(name, new Map());
     pctByBreed.get(name).set(depKey(d.departement), v);

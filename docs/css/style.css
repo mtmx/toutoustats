@@ -45,9 +45,9 @@ aside { width: 300px; border-right: 1px solid var(--line); background: var(--pan
 
 /* conteneur de l'image, en haut à droite (même bandeau que le titre) */
 #breed-col { justify-self: end; width: 100%; max-width: 432px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-#breed-card { height: 108px; max-width: 100%; display: flex; gap: 6px; justify-content: flex-end; background: #ffffff }
-#breed-card.empty { width: 216px; border-radius: 8px; background: #ffffff; }
-.pic { position: relative; width: 140px; height: 108px; flex: none; border-radius: 8px; background: #ffffff; overflow: hidden; }
+#breed-card { height: 108px; max-width: 100%; display: flex; gap: 6px; justify-content: flex-end; }
+#breed-card.empty { width: 216px; border-radius: 8px; background: #f3f1ea; }
+.pic { position: relative; width: 140px; height: 108px; flex: none; border-radius: 8px; background: #f3f1ea; overflow: hidden; }
 #breed-card[data-n="1"] .pic { width: 216px; }
 #breed-card[data-n="2"] .pic { width: 162px; }
 .pic img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); max-width: none; object-fit: contain; }
